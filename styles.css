@@ -1,0 +1,449 @@
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa; /* Light grey background typical of institutional sites */
+  color: #333333;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- HEADER --- */
+.top-nav {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.logo-uitm { color: #581c87; } /* UiTM Purple */
+.logo-point { color: #111827; }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-text {
+  color: #4b5563;
+}
+
+.btn-text:hover { color: #581c87; }
+
+.btn-solid {
+  background-color: #581c87;
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.btn-solid:hover { background-color: #4c1d95; }
+
+/* --- HERO SECTION (UMPoint Style) --- */
+.hero-banner {
+  position: relative;
+  height: 450px;
+  background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Generic university campus background */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(17, 24, 39, 0.7); /* Dark overlay for text readability */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 24px;
+}
+
+.hero-content h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  color: #e5e7eb;
+  margin-bottom: 32px;
+}
+
+/* Central Search Box */
+.hero-search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 640px) {
+  .hero-search-box {
+    flex-direction: row;
+  }
+}
+
+.search-dropdown {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  color: #333;
+}
+
+.search-submit {
+  background-color: #f59e0b; /* A contrasting gold/yellow accent often used in universities */
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-submit:hover {
+  background-color: #d97706;
+}
+
+/* --- MAIN CONTENT & SECTIONS --- */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.facility-section {
+  margin-bottom: 56px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.view-all {
+  font-size: 14px;
+  color: #581c87;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.view-all:hover { text-decoration: underline; }
+
+/* Grid & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.facility-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  border: 1px solid #f3f4f6;
+}
+
+.facility-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  background-color: #e5e7eb;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 16px;
+  text-align: center;
+}
+
+.card-body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+  background-color: #111827; /* Dark footer typical of UM/UiTM sites */
+  color: #9ca3af;
+  padding: 48px 24px 24px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .footer-container { grid-template-columns: repeat(3, 1fr); }
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover { color: #ffffff; }
+
+.footer-col p {
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #374151;
+  padding-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+
+body.mystudent-login-body {
+    font-family: 'Inter', sans-serif !important;
+    background-color: #f3f4f6 !important;
+    display: flex !important;
+    flex-direction: column !important; /* Stacks items vertically instead of horizontally */
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    padding: 20px !important;
+    gap: 8px !important; /* Neat, subtle spacing between card and external footer */
+}
+
+.mystudent-container {
+    width: 100% !important;
+    max-width: 440px !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow: hidden !important;
+    border-top: 5px solid #4d148c !important; /* Official UiTM Purple */
+}
+
+.mystudent-header {
+    padding: 35px 30px 10px 30px !important;
+    text-align: center !important;
+}
+
+.mystudent-logo-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+}
+
+.mystudent-crest {
+    height: 52px !important;
+    width: auto !important;
+}
+
+.mystudent-app-title {
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #4d148c !important;
+    letter-spacing: -0.5px !important;
+}
+
+.mystudent-app-title span {
+    color: #fbc02d !important; /* Official UiTM Gold */
+}
+
+.mystudent-headline {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 6px !important;
+}
+
+.mystudent-subheadline {
+    font-size: 14px !important;
+    color: #6b7280 !important;
+    margin-bottom: 28px !important;
+}
+
+.mystudent-content {
+    padding: 0 30px 30px 30px !important;
+}
+
+/* Clean Google SSO Button matching mystudent portal specs */
+.btn-google-sso {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+    background-color: #ffffff !important;
+    color: #374151 !important;
+    border: 1px solid #d1d5db !important;
+    margin-bottom: 8px !important;
+}
+
+.btn-google-sso:hover {
+    background-color: #f9fafb !important;
+    border-color: #9ca3af !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+}
+
+.sso-icon {
+    width: 22px !important;
+    height: 22px !important;
+    margin-right: 12px !important;
+}
+
+.activation-guide-link {
+    display: block !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    color: #4d148c !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    margin-top: 16px !important;
+    margin-bottom: 12px !important;
+}
+
+.activation-guide-link:hover {
+    text-decoration: underline !important;
+}
+
+/* Official activation policy notice box */
+.portal-info-box {
+    background-color: #f9fafb !important;
+    border-top: 1px solid #e5e7eb !important;
+    padding: 24px 30px !important;
+    font-size: 12px !important;
+    color: #4b5563 !important;
+    line-height: 1.6 !important;
+}
+
+.portal-info-box h4 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    margin-bottom: 8px !important;
+}
+
+.portal-info-box p {
+    margin-bottom: 10px !important;
+}
+
+.portal-info-box p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.mystudent-external-footer {
+    text-align: center !important;
+    margin-top: 20px !important;
+    font-size: 12px !important;
+    color: #9ca3af !important;
+}
+
+.mystudent-external-footer .app-version {
+    margin-bottom: 4px !important;
+    font-weight: 500 !important;
+}
